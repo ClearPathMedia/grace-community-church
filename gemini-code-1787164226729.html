@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grace Community Church | Welcome Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .embed-responsive { position: relative; width: 100%; padding-bottom: 75%; height: 0; overflow: hidden; }
+    .embed-responsive iframe { position: absolute; top:0; left: 0; width: 100%; height: 100%; border: 0; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+  <!-- Navigation Bar -->
+  <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <span class="font-bold text-xl tracking-tight text-slate-900">Grace Community</span>
+      <div class="space-x-6 text-sm font-medium hidden md:flex">
+        <a href="#visit" class="hover:text-blue-600">Plan a Visit</a>
+        <a href="#bulletin" class="hover:text-blue-600">Weekly Bulletin</a>
+        <a href="#events" class="hover:text-blue-600">Events</a>
+        <a href="#sermons" class="hover:text-blue-600">Sermons</a>
+        <a href="#prayer" class="hover:text-blue-600">Prayer Request</a>
+      </div>
+      <a href="#visit" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-700 transition">Join Us Sunday</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="relative bg-slate-900 text-white py-24 px-4 text-center">
+    <div class="max-w-3xl mx-auto space-y-6">
+      <span class="bg-blue-500/20 text-blue-300 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full border border-blue-400/30">Welcome Home</span>
+      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight">A Place to Belong, Grow, and Serve</h1>
+      <p class="text-slate-300 text-lg">Join us every Sunday morning in person or online. We can't wait to meet you.</p>
+      <div class="pt-4 flex justify-center gap-4">
+        <a href="#visit" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700">Plan Your Visit</a>
+        <a href="#bulletin" class="bg-slate-800 text-slate-200 px-6 py-3 rounded-lg font-semibold border border-slate-700 hover:bg-slate-700">Read Announcements</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Service Times (Populated dynamically via Google Sheet) -->
+  <section id="visit" class="max-w-6xl mx-auto my-12 px-4">
+    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+      <h2 class="text-2xl font-bold mb-4 text-slate-900">Service Times & Location</h2>
+      <div id="service-times-loading" class="text-slate-500">Loading current schedule...</div>
+      <div id="service-times-container" class="grid md:grid-cols-3 gap-6 hidden">
+        <!-- Injected via Google Sheet Data Endpoint -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Weekly Bulletin (Google Doc Embed Frame) -->
+  <section id="bulletin" class="max-w-6xl mx-auto my-12 px-4">
+    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+      <div class="mb-6">
+        <h2 class="text-2xl font-bold text-slate-900">Weekly Pastor's Note & Announcements</h2>
+        <p class="text-slate-500 text-sm">Updated directly by church administration via Google Docs.</p>
+      </div>
+      <!-- Embedded Google Doc -->
+      <div class="embed-responsive rounded-xl border border-slate-200">
+        <iframe src="https://docs.google.com/document/d/e/2PACX-1vS30x7CIn2-sample-doc/pub?embedded=true"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Church Calendar (Google Calendar Embed) -->
+  <section id="events" class="max-w-6xl mx-auto my-12 px-4">
+    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+      <h2 class="text-2xl font-bold mb-6 text-slate-900">Upcoming Events & Calendar</h2>
+      <div class="embed-responsive rounded-xl border border-slate-200">
+        <iframe src="https://calendar.google.com/calendar/embed?src=en.usa%23holiday%40group.v.calendar.google.com&ctz=America%2FNew_York"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prayer Request & Contact (Google Form Embed) -->
+  <section id="prayer" class="max-w-6xl mx-auto my-12 px-4">
+    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+      <h2 class="text-2xl font-bold mb-2 text-slate-900">Prayer Requests & Visitor Cards</h2>
+      <p class="text-slate-500 text-sm mb-6">Submissions route directly to our care team's private inbox.</p>
+      <!-- Embedded Google Form -->
+      <div class="embed-responsive rounded-xl border border-slate-200" style="padding-bottom: 110%;">
+        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSc-sample-form/viewform?embedded=true">Loading form...</iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-8 px-4 text-center border-t border-slate-800">
+    <p class="text-sm">© Grace Community Church. Powered by your local digital ministry partner.</p>
+  </footer>
+
+  <!-- Dynamic Content Controller (Google Sheets Integration) -->
+  <script>
+    // Fallback Mock Data simulating Google Sheet endpoint fetch
+    const mockGoogleSheetData = [
+      { title: "Sunday Morning Worship", time: "9:00 AM & 11:00 AM", location: "Main Sanctuary" },
+      { title: "Sunday School & Kids", time: "10:15 AM", location: "Education Wing" },
+      { title: "Mid-Week Prayer Meeting", time: "Wednesdays @ 7:00 PM", location: "Fellowship Hall" }
+    ];
+
+    async function fetchServiceSchedule() {
+      const container = document.getElementById('service-times-container');
+      const loader = document.getElementById('service-times-loading');
+
+      try {
+        // REPLACE URL with SheetDB / SheetBest API URL when deploying live client sites
+        // const response = await fetch('https://sheetdb.io/api/v1/YOUR_SHEET_ID');
+        // const data = await response.json();
+
+        // Using simulated data response for local preview
+        const data = mockGoogleSheetData;
+
+        container.innerHTML = data.map(item => `
+          <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl">
+            <h3 class="font-bold text-slate-900">${item.title}</h3>
+            <p class="text-blue-600 font-semibold text-sm mt-1">${item.time}</p>
+            <p class="text-slate-500 text-xs mt-1">${item.location}</p>
+          </div>
+        `).join('');
+
+        loader.classList.add('hidden');
+        container.classList.remove('hidden');
+      } catch (err) {
+        loader.innerText = 'Unable to load schedule at this time.';
+      }
+    }
+
+    fetchServiceSchedule();
+  </script>
+</body>
+</html>
